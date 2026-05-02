@@ -48,6 +48,7 @@ df_pivot.loc[mask, 'calories'] = (
 )
 
 #Clean data to remove rows with no calories excluding important columns needed
+df_pivot[['fiber', 'sugar', 'sodium']] = df_pivot[['fiber', 'sugar', 'sodium']].fillna(0)
 df_pivot = df_pivot.dropna(subset=['calories', 'fat', 'carbs', 'protein'])
 df_pivot = df_pivot[df_pivot["calories"] > 0]
 
