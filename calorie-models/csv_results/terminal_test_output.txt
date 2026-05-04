@@ -1,0 +1,130 @@
+======================================================================
+FEATURE IMPORTANCE & ROBUSTNESS ANALYSIS
+======================================================================
+
+BASELINE KNN (K=5) Performance:
+MAE : 9.94 kcal
+RMSE: 19.77 kcal
+R^2 : 0.9860
+
+===EXPERIMENT 1: FEATURE IMPORTANCE ANALYSIS===
+(Remove one feature at a time --> measure performance drop)
+
+Without 'protein':
+MAE : 17.54 kcal (↑ 7.60 vs baseline)
+RMSE: 32.07 kcal (↑ 12.31 vs baseline)
+R^2 : 0.9632 (↓ 0.0228 vs baseline)
+
+Without 'carbs':
+MAE : 23.96 kcal (↑ 14.02 vs baseline)
+RMSE: 46.47 kcal (↑ 26.71 vs baseline)
+R^2 : 0.9227 (↓ 0.0634 vs baseline)
+
+Without 'fat':
+MAE : 41.09 kcal (↑ 31.15 vs baseline)
+RMSE: 76.75 kcal (↑ 56.98 vs baseline)
+R^2 : 0.7890 (↓ 0.1970 vs baseline)
+
+Without 'fiber':
+MAE : 9.54 kcal (↑ -0.40 vs baseline)
+RMSE: 20.02 kcal (↑ 0.25 vs baseline)
+R^2 : 0.9857 (↓ 0.0004 vs baseline)
+
+Without 'sugar':
+MAE : 8.89 kcal (↑ -1.05 vs baseline)
+RMSE: 18.40 kcal (↑ -1.37 vs baseline)
+R^2 : 0.9879 (↓ -0.0019 vs baseline)
+
+Without 'sodium':
+MAE : 8.45 kcal (↑ -1.49 vs baseline)
+RMSE: 17.22 kcal (↑ -2.54 vs baseline)
+R^2 : 0.9894 (↓ -0.0034 vs baseline)
+
+Feature Importance Ranking (by MAE impact):
+fat        --> MAE drop: +31.15 kcal | R^2 drop: +0.1970
+carbs      --> MAE drop: +14.02 kcal | R^2 drop: +0.0634
+protein    --> MAE drop: +7.60 kcal | R^2 drop: +0.0228
+fiber      --> MAE drop: -0.40 kcal | R^2 drop: +0.0004
+sugar      --> MAE drop: -1.05 kcal | R^2 drop: -0.0019
+sodium     --> MAE drop: -1.49 kcal | R^2 drop: -0.0034
+
+===EXPERIMENT 2: DIRTY DATA ROBUSTNESS (Add Gaussian Noise)===
+
+Noise ±0%:
+MAE : 9.94 kcal (+0.0% degradation)
+RMSE: 19.77 kcal
+R^2 : 0.9860
+
+Noise ±5%:
+MAE : 12.27 kcal (+23.5% degradation)
+RMSE: 22.38 kcal
+R^2 : 0.9821
+
+Noise ±10%:
+MAE : 15.80 kcal (+59.0% degradation)
+RMSE: 24.79 kcal
+R^2 : 0.9780
+
+Noise ±15%:
+MAE : 20.49 kcal (+106.1% degradation)
+RMSE: 30.73 kcal
+R^2 : 0.9662
+
+===EXPERIMENT 3: RANDOM FEATURE REMOVAL (Robustness Test)===
+
+Randomly removed 1 feature(s) (100 sims):
+Avg MAE: 20.41 ± 12.60 kcal
+Avg R^2: 0.9264 ± 0.0786
+
+Randomly removed 2 feature(s) (100 sims):
+Avg MAE: 28.43 ± 16.80 kcal
+Avg R^2: 0.8730 ± 0.1213
+
+Randomly removed 3 feature(s) (100 sims):
+Avg MAE: 49.24 ± 24.81 kcal
+Avg R^2: 0.7043 ± 0.2212
+
+===EXPERIMENT 4: PERFORMANCE BY FOOD CATEGORY===
+
+Other (1405 samples):
+MAE : 9.34 kcal
+RMSE: 19.77 kcal
+R^2 : 0.9858
+
+Desserts (33 samples):
+MAE : 12.58 kcal
+RMSE: 15.16 kcal
+R^2 : 0.9698
+
+Snacks (45 samples):
+MAE : 17.96 kcal
+RMSE: 22.26 kcal
+R^2 : 0.9123
+
+Grains & Bread (69 samples):
+MAE : 15.76 kcal
+RMSE: 20.02 kcal
+R^2 : 0.9617
+
+===Saving results to CSV files...===
+feature_importance.csv saved
+noise_robustness.csv saved
+random_feature_removal.csv saved
+performance_by_category.csv saved
+detailed_predictions_with_errors.csv saved
+
+=== KEY INSIGHTS===
+
+Most Important Feature: fat
+--> Removing it increases error by 31.15 kcal (313.4%)
+
+Least Important Feature: sodium
+--> Removing it increases error by -1.49 kcal (-15.0%)
+
+Noise Robustness (±15% noise):
+--> Model degrades by 106.1% in MAE
+Model is SENSITIVE to noise (> 10% degradation)
+
+Performance Varies by Category:
+Best :  Other (MAE: 9.34 kcal)
+Worst: Snacks (MAE: 17.96 kcal)

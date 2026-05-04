@@ -286,11 +286,11 @@ noise_15 = noise_df[noise_df['noise_pct'] == 15].iloc[0]
 noise_degradation_15 = noise_15['mae_degradation_pct']
 
 print(f"\nNoise Robustness (±15% noise):")
-print(f"   --> Model degrades by {noise_degradation_15:.1f}% in MAE")
+print(f"--> Model degrades by {noise_degradation_15:.1f}% in MAE")
 if noise_degradation_15 < 10:
-    print(f"   Model is ROBUST to noise (< 10% degradation)")
+    print(f"Model is ROBUST to noise (< 10% degradation)")
 else:
-    print(f"   Model is SENSITIVE to noise (> 10% degradation)")
+    print(f"Model is SENSITIVE to noise (> 10% degradation)")
 
 best_category = category_df.loc[category_df['mae'].idxmin()]
 worst_category = category_df.loc[category_df['mae'].idxmax()]
